@@ -1,0 +1,50 @@
+name: Bug report
+description: Report a reproducible problem with Aditzeb for LLM Harness.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please remove tokens, local absolute paths, usernames, hostnames, and other private data before posting.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: A short, concrete description of the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the composer model menu.
+        2. Select Aditzeb orchestration.
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Aditzeb version
+      placeholder: 2.0.0
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: Host application and OS
+      placeholder: LLM Harness desktop 0.3.x on Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized logs (optional)
+      description: Remove credentials, personal paths, and private conversation content.

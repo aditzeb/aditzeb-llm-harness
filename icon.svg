@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="aditzeb-frost-mark" x1="5" y1="31" x2="31" y2="5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#79D8FF"/>
+      <stop offset="0.45" stop-color="#A6ADFF"/>
+      <stop offset="0.8" stop-color="#74E3D0"/>
+      <stop offset="1" stop-color="#E8FAFF"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#aditzeb-frost-mark)">
+    <path d="M18 2.5 20 14.7 18 18 16 14.7Z"/>
+    <path d="M18 2.5 20 14.7 18 18 16 14.7Z" transform="rotate(60 18 18)"/>
+    <path d="M18 2.5 20 14.7 18 18 16 14.7Z" transform="rotate(120 18 18)"/>
+  </g>
+  <path fill="#F4FBFF" fill-opacity=".94" d="M18 12.3 19.65 16.35 23.7 18 19.65 19.65 18 23.7 16.35 19.65 12.3 18 16.35 16.35Z"/>
+</svg>

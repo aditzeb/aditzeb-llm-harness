@@ -1,0 +1,62 @@
+{
+  "name": "aditzeb-llm-harness",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Aditzeb for LLM Harness — a winter theme with drifting snow and chat motion, plus a local CLI model bridge, orchestration and Swarm.",
+  "license": "Unlicense",
+  "author": "Aditzeb contributors",
+  "homepage": "https://github.com/aditzeb/aditzeb-llm-harness#readme",
+  "bugs": {
+    "url": "https://github.com/aditzeb/aditzeb-llm-harness/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aditzeb/aditzeb-llm-harness.git"
+  },
+  "keywords": [
+    "llm-harness",
+    "desktop-theme",
+    "winter",
+    "local-cli",
+    "orchestration"
+  ],
+  "scripts": {
+    "test": "node --check index.js && node --check client.js && node scripts/audit.mjs"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "LICENSE",
+    "PRIVACY.md",
+    "SECURITY.md",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-model-selection"
+      ]
+    }
+  }
+}

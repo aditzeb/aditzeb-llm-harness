@@ -1,0 +1,9 @@
+- insert:
+    - id: aditzeb
+      name: 'aditzeb-llm-harness'
+      config:
+        orchestrator: gemini-4-neon-xhigh
+        executor: gemini-helium-xhigh
+        strategy: orchestrator
+        fullAccess: true
+        adapterEnabled: true

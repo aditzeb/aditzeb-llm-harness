@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Aditzeb for LLM Harness",
+    "description": "为 LLM Harness 带来 Aditzeb 冬季界面：飘雪、聊天动效、本地 CLI 模型桥接、编排与 Swarm。",
+    "detail": "docs/DETAIL.md"
+  }
+}

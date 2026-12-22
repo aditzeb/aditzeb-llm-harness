@@ -1,0 +1,26 @@
+name: Feature request
+description: Suggest a focused improvement for Aditzeb for LLM Harness.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Describe the smallest version that would help. Screenshots are optional; remove private data first.
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Project constraints
+      options:
+        - label: I agree that contributions are dedicated to the public domain under the Unlicense.
+          required: true
+        - label: I have not included secrets or personal data.
+          required: true
