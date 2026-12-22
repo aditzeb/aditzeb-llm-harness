@@ -1,9 +1,9 @@
 {
   "name": "aditzeb-llm-harness",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
-  "description": "Aditzeb for LLM Harness — a winter theme with drifting snow and chat motion, plus a local CLI model bridge, orchestration and Swarm.",
+  "description": "Aditzeb for LLM Harness — four seasonal themes, ambient particles and chat motion, plus a local CLI model bridge, orchestration and Swarm.",
   "license": "Unlicense",
   "author": "Aditzeb contributors",
   "homepage": "https://github.com/aditzeb/aditzeb-llm-harness#readme",

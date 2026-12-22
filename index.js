@@ -25,11 +25,13 @@ const DEFAULT_CONFIG = Object.freeze({
   strategy: 'orchestrator',
   fullAccess: true,
   adapterEnabled: true,
+  theme: 'winter',
   gatewayUrl: '',
   agyPath: 'agy',
 })
 
 const STRATEGIES = ['single', 'orchestrator', 'swarm']
+const THEMES = ['winter', 'spring', 'summer', 'autumn']
 
 // Ordered to match the Aditzeb model menu (newest/frontier families first).
 const RAW_STATIC_MODELS = [
@@ -122,6 +124,7 @@ function normalizeConfig(input) {
     strategy: STRATEGIES.includes(source.strategy) ? source.strategy : DEFAULT_CONFIG.strategy,
     fullAccess: asBool(source.fullAccess, DEFAULT_CONFIG.fullAccess),
     adapterEnabled: asBool(source.adapterEnabled, DEFAULT_CONFIG.adapterEnabled),
+    theme: THEMES.includes(source.theme) ? source.theme : DEFAULT_CONFIG.theme,
     gatewayUrl: (typeof source.gatewayUrl === 'string' && source.gatewayUrl.trim()
       ? source.gatewayUrl.trim()
       : (process.env.AGY_BYOM_USER_ENV || 'http://127.0.0.1:24180')).replace(/\/+$/, ''),
@@ -477,6 +480,7 @@ export function apply(ctx, rawConfig) {
         strategy: settings.strategy,
         fullAccess: settings.fullAccess,
         adapterEnabled: settings.adapterEnabled,
+        theme: settings.theme,
         gatewayUrl: settings.gatewayUrl,
       },
       models,
@@ -525,6 +529,10 @@ export function apply(ctx, rawConfig) {
     if (patch.adapterEnabled !== undefined) {
       if (typeof patch.adapterEnabled !== 'boolean') throw new Error('adapterEnabled must be true or false')
       clean.adapterEnabled = patch.adapterEnabled
+    }
+    if (patch.theme !== undefined) {
+      if (!THEMES.includes(patch.theme)) throw new Error(`Unknown theme: ${String(patch.theme)}`)
+      clean.theme = patch.theme
     }
     if (patch.gatewayUrl !== undefined) {
       if (typeof patch.gatewayUrl !== 'string' || !/^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(patch.gatewayUrl)) {

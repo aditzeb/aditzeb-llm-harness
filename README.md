@@ -1,44 +1,75 @@
 # Aditzeb for LLM Harness
 
-A winter edition of the LLM Harness desktop interface: deep-spruce surfaces, drifting snow, quiet chat motion, and a local model bridge. Aditzeb is an independent community plugin, not affiliated with or endorsed by any model or CLI vendor.
+<p align="center">
+  <img alt="release" src="https://img.shields.io/github/v/release/aditzeb/aditzeb-llm-harness?style=flat-square&label=release&color=f2ad68">
+  <img alt="license" src="https://img.shields.io/badge/license-Unlicense-73d7b4?style=flat-square">
+  <img alt="themes" src="https://img.shields.io/badge/themes-4-f3a9c9?style=flat-square">
+  <img alt="runtime dependencies" src="https://img.shields.io/badge/runtime%20deps-0-8acaff?style=flat-square">
+  <img alt="telemetry" src="https://img.shields.io/badge/telemetry-none-73d7b4?style=flat-square">
+</p>
 
-## Highlights
+**A four-season theme and local model bridge for the LLM Harness desktop app.**  
+Soft snowfall, spring petals, summer sun motes, and autumn leaves — each with its own palette, chat arrival motion, and an orchestration dropdown that finally feels calm.
 
-- **Winter interface** — deep ink-blue surfaces, snow-toned type, a hand-drawn frost-star emblem, and a gently swaying new-session mark.
-- **Falling snow** — a lightweight canvas layer with small six-armed crystals. Decorative, pointer-transparent, and disabled for `prefers-reduced-motion`.
-- **Chat motion** — new replies settle in like fresh snow, user messages arrive on a brief gust, and the streaming caret breathes while a reply is written.
-- **Local model bridge** — an **Aditzeb** provider in the model picker discovers locally available models through the installed `agy` CLI.
-- **Orchestration pane** — one compact dropdown for choosing the orchestrator, executor, default delegation strategy, and tool-access mode.
-- **`aditzeb_run` tool** — delegate a self-contained task in `single`, `orchestrator`, or `swarm` mode through the local agent CLI.
+<p align="center">
+  <img src="docs/assets/preview.png" alt="Aditzeb for LLM Harness — winter new-session view" width="880">
+</p>
 
-See [docs/DETAIL.md](docs/DETAIL.md) for the full behavior and limitations.
+## At a glance
 
-## Requirements
+| | |
+| --- | --- |
+| **Seasonal themes** | 4 — Winter, Spring, Summer, Autumn |
+| **Ambient styles** | snow crystals · plum petals · rising sun motes · drifting leaves |
+| **Chat motion** | snowfall arrival, user-message gust, breathing streaming caret |
+| **Locales** | English · 简体中文 |
+| **Runtime dependencies** | 0 |
+| **Telemetry** | None |
+| **Privacy audit** | `npm test` — 0 findings |
+| **License** | Unlicense (public-domain dedication) |
+
+## Four seasons, one click
+
+Open **Settings → Aditzeb → Appearance** and choose a mood. The palette, component accents, and ambient layer switch together; the choice is saved in your harness config and comes back after a restart. Reduced-motion users get a still frame and no CSS chat animation.
+
+<p align="center">
+  <img src="docs/assets/seasons.gif" alt="Animated preview of Winter, Spring, Summer and Autumn themes" width="820">
+</p>
+
+| Theme | Palette | Ambient layer | Chat feel |
+| --- | --- | --- | --- |
+| **Winter** | Deep spruce & arctic blue | six-armed snow crystals falling | replies settle like snow |
+| **Spring** | Aubergine plum & blossom pink | fluttering petals | soft, quick arrival |
+| **Summer** | Lagoon teal & sun gold | slow rising motes | warm, light motion |
+| **Autumn** | Cedar smoke & amber | drifting, turning leaves | grounded, calm flow |
+
+## The orchestration dropdown
+
+The model menu's **Aditzeb** row opens a compact frost card: a single-line header with a seasonal tag, an Orchestrator → Executor hand-off, rounded selects, a quiet delegation control, and a clear tool-access caution. It uses the selected season's accent automatically.
+
+- **Orchestrator model** — plans and reviews.
+- **Executor model** — builds, searches, edits, and tests.
+- **Delegation default** — `single`, `orchestrator`, or `swarm` for delegated `aditzeb_run` calls.
+- **Full access for the CLI** — opt-in skip-permissions behavior for delegated runs; read the caution before turning it on.
+
+A normal chat turn always uses the exact model selected in the composer.
+
+## Quick start
+
+1. Copy or clone this repository to a stable folder.
+2. In LLM Harness, open **Plugins → Add plugin** and select this folder.
+3. Pick a model under **Aditzeb** in the composer's model menu.
+4. Open **Settings → Aditzeb → Appearance** to pick your season.
+5. Open the **Aditzeb orchestration** row in the same model menu to set your planner, executor, and delegation default.
+
+The full walkthrough — install, theme switching, dropdown, delegation, configuration, and troubleshooting — is in **[docs/USAGE.md](docs/USAGE.md)**.
+
+### Requirements
 
 - LLM Harness desktop **0.3.0-rc.4** or a compatible release in the `^0.3.0-rc.4` range.
 - A locally installed and signed-in `agy` CLI. Check with `agy login --status`.
 - The optional `agy-byom` loopback gateway on `http://127.0.0.1:24180` (or the endpoint in `AGY_BYOM_USER_ENV`) to expose its configured models.
 - No API keys are required by, stored in, or read by this repository. Authentication stays with the installed CLI and gateway.
-
-## Install
-
-1. Copy or clone this repository to a stable folder on your machine.
-2. Open **Plugins → Add plugin** in LLM Harness.
-3. Select this folder. The bundle manifest is `package.json`; no build step is required.
-4. Pick a model under **Aditzeb** in the composer's model menu.
-
-To update, pull the repository and use **Plugins → Refresh** or re-enable the plugin. To uninstall, disable or remove the bundle from the Plugins page.
-
-## Use
-
-Open the composer model menu and choose a model under **Aditzeb**. The adjacent **Aditzeb** row opens the orchestration dropdown:
-
-- **Orchestrator** — the planning model.
-- **Executor** — the model that carries out the plan.
-- **Delegation default** — the strategy used by `aditzeb_run` when no strategy is supplied.
-- **Tool access** — when enabled, delegated runs pass the CLI's skip-permissions flag; read the caution in the dropdown.
-
-The default orchestration values can also be changed on the **Aditzeb** page in Settings. An ordinary chat turn uses the exact model selected in the composer; the delegation default applies only to `aditzeb_run`.
 
 ## Configuration
 
@@ -46,6 +77,7 @@ The bundle row accepts:
 
 | Key | Purpose |
 | --- | --- |
+| `theme` | Season: `winter`, `spring`, `summer`, or `autumn`. |
 | `orchestrator` | Default planner model id. |
 | `executor` | Default executor model id. |
 | `strategy` | `single`, `orchestrator`, or `swarm` for `aditzeb_run`. |
@@ -58,7 +90,7 @@ Changes made in the UI are saved through the host's config editor. Secrets never
 
 ## Privacy and security
 
-Aditzeb has **no telemetry, analytics, remote scripts, or bundled fonts**. The snow and chat effects are local CSS and canvas code. Conversation text, tool history, and system context are forwarded to the locally installed CLI when you use the Aditzeb provider; that CLI and any gateway or model provider you configure have their own data practices.
+Aditzeb has **no telemetry, analytics, remote scripts, fonts, or bundled third-party assets**. The ambient canvas and chat effects are local code. Conversation text, tool history, and system context are forwarded to the locally installed CLI when you use the Aditzeb provider; that CLI and any gateway or model provider you configure have their own data practices.
 
 Read [SECURITY.md](SECURITY.md), [PRIVACY.md](PRIVACY.md), and the [security and privacy audit](docs/SECURITY-AUDIT.md) before enabling **Full access for the CLI**. To report a vulnerability, use GitHub's private vulnerability reporting on this repository.
 
@@ -72,12 +104,14 @@ The test command performs JavaScript syntax checks plus a repository privacy aud
 
 Repository layout:
 
-- [client.js](client.js) — browser bundle: theme tokens, UI components, snow canvas, chat motion.
+- [client.js](client.js) — browser bundle: palettes, theme picker, seasonal canvas, chat motion, slot UI.
 - [index.js](index.js) — host bundle: provider adapter, `aditzeb_run` tool, local settings API.
 - [cordis.patch.yml](cordis.patch.yml) — host bundle manifest.
+- [docs/USAGE.md](docs/USAGE.md) — user guide.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — how the two halves fit together.
+- [docs/assets](docs/assets) — screenshot and animated preview.
 - [locale](locale) / [icon.svg](icon.svg) — display metadata and original artwork.
-- [docs/DETAIL.md](docs/DETAIL.md) — behavior, limitations, and troubleshooting.
 
 ## License and attribution
 
-The original code and artwork in this repository are dedicated to the public domain under the [Unlicense](LICENSE). No third-party code, images, fonts, or icons are bundled. `agy` and other product names remain the property of their respective owners. This project is independent and is not sponsored or endorsed by any vendor.
+The original code, artwork, and documentation in this repository are dedicated to the public domain under the [Unlicense](LICENSE). No third-party code, images, fonts, or icons are bundled. `agy` and other product names remain the property of their respective owners. This project is independent and is not sponsored or endorsed by any vendor.

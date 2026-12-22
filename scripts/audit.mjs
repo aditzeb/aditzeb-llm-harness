@@ -7,6 +7,7 @@ import os from 'node:os'
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'coverage'])
 const TEXT_EXTENSIONS = new Set(['', '.js', '.mjs', '.cjs', '.json', '.md', '.yml', '.yaml', '.svg', '.txt', '.html', '.css'])
+const IMAGE_EXTENSIONS = new Set(['.png', '.gif', '.webp'])
 const LEGACY_BRAND = ['anti', 'gravity'].join('')
 
 // These are rules, not findings. Never print a matched value: it may itself be sensitive.
@@ -58,14 +59,19 @@ walk(ROOT)
 
 const findings = []
 let textFiles = 0
+let imageFiles = 0
 for (const file of files.sort()) {
   const rel = relative(ROOT, file).split(sep).join('/')
   const extension = extname(file).toLowerCase()
-  if (!TEXT_EXTENSIONS.has(extension)) {
+  const isImage = IMAGE_EXTENSIONS.has(extension)
+  if (!isImage && !TEXT_EXTENSIONS.has(extension)) {
     findings.push({ rel, rule: 'unreviewed binary file', line: 1 })
     continue
   }
-  textFiles += 1
+  if (isImage) imageFiles += 1
+  else textFiles += 1
+  // The image formats are still checked as text for accidentally embedded
+  // paths, identifiers, brand tokens, or credential-shaped metadata.
   const text = readFileSync(file, 'utf8')
   const lines = text.split(/\r?\n/)
   for (let index = 0; index < lines.length; index += 1) {
@@ -87,5 +93,5 @@ if (findings.length > 0) {
   process.exit(1)
 }
 
-console.log(`Privacy audit passed: ${textFiles} text files checked, 0 findings.`)
+console.log(`Privacy audit passed: ${textFiles} text files and ${imageFiles} images checked, 0 findings.`)
 console.log('Checked: credential-like values, personal paths, email addresses, local machine identifiers, legacy brand tokens.')

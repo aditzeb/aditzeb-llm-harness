@@ -2,6 +2,24 @@
 
 All notable changes to Aditzeb for LLM Harness are recorded here.
 
+## [2.1.0] - 2026-12-23
+
+### Added
+
+- Four selectable seasons: Winter, Spring, Summer, and Autumn, each with a full palette and its own ambient canvas layer (snow crystals, petals, rising sun motes, or leaves).
+- Appearance picker in **Settings → Aditzeb**, saved as the row's `theme` setting.
+- Seasonal badge accent and theme-aware ambient colors in the orchestration dropdown.
+- Public usage guide, screenshot, and animated theme preview.
+
+### Changed
+
+- The canvas layer is now theme-aware and reinitializes when the season changes.
+- Updated README with an at-a-glance stats table, screenshot, and visual guide.
+
+### Security
+
+- Re-ran the privacy audit including the new documentation and visual assets.
+
 ## [2.0.0] - 2026-12-23
 
 ### Changed

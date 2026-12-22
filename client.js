@@ -11,7 +11,7 @@ window.__ModuleLoader__.load({
       'brand.title': 'Aditzeb',
       'brand.for': 'for LLM Harness',
       'settings.title': 'Aditzeb',
-      'settings.subtitle': 'for LLM Harness · winter edition',
+      'settings.subtitle': 'for LLM Harness · four seasons',
       'settings.description': 'Pair a frontier planner with a fast executor for delegated work, or hand a neatly divisible task to the local CLI’s Swarm.',
       'section.orchestration': 'Orchestrator settings',
       'section.orchestration.hint': 'Default roles for aditzeb_run. Chat turns use the model selected in the composer.',
@@ -80,6 +80,17 @@ window.__ModuleLoader__.load({
       'pane.badge': 'Winter',
       'pane.planner.role': 'plans & reviews',
       'pane.executor.role': 'builds & verifies',
+      'section.appearance': 'Appearance',
+      'theme.title': 'Season',
+      'theme.hint': 'Choose the atmosphere. The palette and drifting particles change together; motion still respects reduced-motion.',
+      'theme.winter': 'Winter',
+      'theme.winter.note': 'Spruce & snowfall',
+      'theme.spring': 'Spring',
+      'theme.spring.note': 'Plum blossom & petals',
+      'theme.summer': 'Summer',
+      'theme.summer.note': 'Lagoon & sun motes',
+      'theme.autumn': 'Autumn',
+      'theme.autumn.note': 'Cedar smoke & leaves',
       'theme.restore': 'Restore Aditzeb winter theme',
     }
 
@@ -87,7 +98,7 @@ window.__ModuleLoader__.load({
       'brand.title': 'Aditzeb',
       'brand.for': 'for LLM Harness',
       'settings.title': 'Aditzeb',
-      'settings.subtitle': 'for LLM Harness · 冬季版',
+      'settings.subtitle': 'for LLM Harness · 四季',
       'settings.description': '为委托任务搭配前沿规划模型与快速执行模型，或把可拆分的大任务交给本地 CLI 的 Swarm。',
       'section.orchestration': 'Orchestrator 设置',
       'section.orchestration.hint': 'aditzeb_run 的默认角色。聊天回合使用输入框中选中的模型。',
@@ -156,6 +167,17 @@ window.__ModuleLoader__.load({
       'pane.badge': '冬季',
       'pane.planner.role': '规划与审阅',
       'pane.executor.role': '构建与验证',
+      'section.appearance': '外观',
+      'theme.title': '季节主题',
+      'theme.hint': '选择氛围，配色与飘落粒子会一起变化；动效仍遵循减少动态效果设置。',
+      'theme.winter': '冬',
+      'theme.winter.note': '云杉与落雪',
+      'theme.spring': '春',
+      'theme.spring.note': '梅影与落英',
+      'theme.summer': '夏',
+      'theme.summer.note': '泻湖与日光',
+      'theme.autumn': '秋',
+      'theme.autumn.note': '雪松烟与秋叶',
       'theme.restore': '恢复 Aditzeb 冬季主题',
     }
 
@@ -301,16 +323,198 @@ window.__ModuleLoader__.load({
       '--dsw-focus-ring-color': '#a1d9ff',
     }
 
+    const THEMES = [
+      { id: 'winter', nameKey: 'theme.winter', noteKey: 'theme.winter.note', swatch: ['#8acaff', '#edf6ff', '#1b3853', '#0f1720'], kind: 'snow', palette: ['#eaf7ff', '#cbe8ff', '#b7d9ff', '#dbeaff'] },
+      { id: 'spring', nameKey: 'theme.spring', noteKey: 'theme.spring.note', swatch: ['#f3a9c9', '#f9f3fc', '#573050', '#1b1520'], kind: 'petal', palette: ['#ffd3e4', '#f7b4cf', '#eed0ff', '#fce7f0'] },
+      { id: 'summer', nameKey: 'theme.summer', noteKey: 'theme.summer.note', swatch: ['#f2c879', '#eefbf7', '#265762', '#0c1a1d'], kind: 'mote', palette: ['#f5da92', '#fff0b5', '#a5e3d0', '#d9f7e3'] },
+      { id: 'autumn', nameKey: 'theme.autumn', noteKey: 'theme.autumn.note', swatch: ['#f2ad68', '#f8f1e8', '#5c402a', '#191410'], kind: 'leaf', palette: ['#e8b06a', '#d9965d', '#c7814f', '#f0c98f', '#b8a66f'] },
+    ]
+    const THEME_IDS = THEMES.map(theme => `aditzeb-${theme.id}`)
+    const normalizeTheme = (value) => THEMES.some(theme => theme.id === value) ? value : 'winter'
+    const themeById = (value) => THEMES.find(theme => theme.id === normalizeTheme(value))
+
+    function seasonTokens(p) {
+      const soft = (color, percent) => `color-mix(in srgb, ${color} ${percent}%, transparent)`
+      return {
+        '--dsw-alias-bg-base': p.base,
+        '--dsw-alias-bg-layer-1': p.l1,
+        '--dsw-alias-bg-layer-2': p.l2,
+        '--dsw-alias-bg-layer-3': p.l3,
+        '--dsw-alias-bg-overlay': p.overlay,
+        '--dsw-alias-bg-document-preview': p.doc,
+        '--dsw-alias-bg-module-platform': p.mod,
+        '--dsw-alias-bg-presentation-stage': p.stage,
+        '--dsw-alias-bg-skeleton': soft(p.text, 7),
+        '--dsw-alias-bg-multi-select': p.multi,
+        '--dsw-alias-bg-mask-drop': soft(p.base, 88),
+        '--dsw-alias-border-inverted': p.border1,
+        '--dsw-alias-border-inverted2': p.border2,
+        '--dsw-alias-border-l1': p.border1,
+        '--dsw-alias-border-l2-darkmode-thin': p.border1,
+        '--dsw-alias-border-l2': p.border2,
+        '--dsw-alias-border-l3': p.border3,
+        '--dsw-alias-border-l4': p.border4,
+        '--dsw-alias-border-selected': p.accent,
+        '--dsw-alias-brand-primary': p.text,
+        '--dsw-alias-brand-primary-invert': p.invert,
+        '--dsw-alias-brand-primary-new-colorprimary-new-color': p.accent,
+        '--dsw-alias-brand-text': p.text,
+        '--dsw-alias-button-primary-fill': p.text,
+        '--dsw-alias-button-primary-hover': p.textStrong,
+        '--dsw-alias-button-primary-dimmed': p.buttonDim,
+        '--dsw-alias-button-info-fill': p.accent,
+        '--dsw-alias-button-info-hover': p.accentHover,
+        '--dsw-alias-button-contrast-fill': p.text,
+        '--dsw-alias-button-elevated-fill': p.elevated,
+        '--dsw-alias-button-floating-fill': p.l2,
+        '--dsw-alias-button-floating-hover': p.l3,
+        '--dsw-alias-button-ghost-active-fill': p.ghostActive,
+        '--dsw-alias-button-ghost-active-hover': p.ghostHover,
+        '--dsw-alias-button-ghost-active-border': p.ghostBorder,
+        '--dsw-alias-button-tool-bar-fill': soft(p.l3, 72),
+        '--dsw-alias-button-tool-bar-hover': soft(p.l3, 86),
+        '--dsw-alias-button-tool-bar-fill-invisible': soft(p.base, 55),
+        '--dsw-alias-interactive-bg-hover': soft(p.text, 8),
+        '--dsw-alias-interactive-bg-active': soft(p.text, 14),
+        '--dsw-alias-interactive-bg-hover-solid': p.l2,
+        '--dsw-alias-interactive-bg-hover-accent': soft(p.accent, 20),
+        '--dsw-alias-interactive-bg-hover-danger': soft(p.error, 14),
+        '--dsw-alias-label-primary': p.text,
+        '--dsw-alias-label-primary-dimmed': p.textStrong,
+        '--dsw-alias-label-primary-bluish': p.textBlue,
+        '--dsw-alias-label-primary-foreground': p.fg,
+        '--dsw-alias-label-primary-inverted': p.invert,
+        '--dsw-alias-label-secondary': p.secondary,
+        '--dsw-alias-label-tertiary': p.tertiary,
+        '--dsw-alias-label-caption': p.caption,
+        '--dsw-alias-label-dimmed': p.dim,
+        '--dsw-alias-label-on-color': '#ffffff',
+        '--dsw-alias-label-shimmer': soft(p.text, 32),
+        '--dsw-alias-label-deep-diving': p.deep,
+        '--dsw-alias-label-deep-diving-shimmer': p.deepShimmer,
+        '--dsw-alias-menu-icon': p.menuIcon,
+        '--dsw-alias-link': p.link,
+        '--dsw-alias-state-business-primary': p.accent,
+        '--dsw-alias-state-business-tertiary': p.accentTert,
+        '--dsw-alias-state-success-primary': p.success,
+        '--dsw-alias-state-success-secondary': p.success2,
+        '--dsw-alias-state-success-tertiary': p.successTert,
+        '--dsw-alias-state-warn-primary': p.warn,
+        '--dsw-alias-state-warn-secondary': p.warn2,
+        '--dsw-alias-state-warn-tertiary': p.warnTert,
+        '--dsw-alias-state-warn-label': p.warnLabel,
+        '--dsw-alias-state-error-primary': p.error,
+        '--dsw-alias-state-error-secondary': p.error2,
+        '--dsw-alias-state-idle-primary': p.idle,
+        '--dsw-alias-state-done-primary': p.done,
+        '--dsw-alias-chart-messages': p.accent,
+        '--dsw-alias-chart-system': p.chartSys,
+        '--dsw-alias-chart-tools': p.chartTools,
+        '--dsw-alias-card-fill': p.card,
+        '--dsw-alias-card-fill-hover': p.cardHover,
+        '--dsw-alias-card-tile-fill': soft(p.text, 4.5),
+        '--dsw-alias-markdown-code-block': p.code,
+        '--dsw-alias-markdown-code-block-banner': p.codeBanner,
+        '--dsw-alias-markdown-code-segment-selected': p.segSel,
+        '--dsw-alias-markdown-code-segment-unselected': p.segUnsel,
+        '--dsw-alias-markdown-inline-code': p.inlineCode,
+        '--dsw-alias-markdown-placeholder': p.placeholder,
+        '--dsw-alias-markdown-tag': p.tag,
+        '--dsw-alias-markdown-citation': p.citation,
+        '--dsw-alias-hovercard-bg': p.hoverBg,
+        '--dsw-alias-hovercard-label-primary': p.textStrong,
+        '--dsw-alias-hovercard-label-secondary': p.secondary,
+        '--dsw-alias-hovercard-label-tertiary': p.tertiary,
+        '--dsw-alias-hovercard-state-done': p.done,
+        '--dsw-alias-hovercard-state-error': p.error,
+        '--dsw-alias-toast-bg': p.toastBg,
+        '--dsw-alias-toast-label': p.textStrong,
+        '--dsw-alias-toast-action': p.link,
+        '--dsw-alias-tooltip-bg': p.tooltipBg,
+        '--dsw-alias-tooltip-label': p.textStrong,
+        '--dsw-alias-tooltip-key-bg': p.tooltipKey,
+        '--dsw-alias-scrollbar-bg-l1': p.scroll1,
+        '--dsw-alias-scrollbar-bg-l2': p.scroll2,
+        '--dsw-alias-scrollbar-hover-l1': p.scrollHover1,
+        '--dsw-alias-scrollbar-hover-l2': p.scrollHover2,
+        '--dsw-alias-switch-thumb': p.textStrong,
+        '--dsw-alias-turn-trigger-bg': p.turnBg,
+        '--dsw-alias-turn-trigger-bg-hover': p.turnHover,
+        '--dsw-alias-trajectory-accent': p.accent,
+        '--dsw-alias-illustration-background': p.l1,
+        '--dsw-alias-illustration-backing': p.l2,
+        '--dsw-alias-illustration-detail': p.tertiary,
+        '--dsw-alias-illustration-inset': p.l1,
+        '--dsw-alias-illustration-shadow': p.l1,
+        '--dsw-alias-illustration-surface': p.l2,
+        '--dsw-alias-appearance-selected-fill': p.appearanceFill,
+        '--dsw-alias-appearance-selected-border': p.accent,
+        '--dsw-specific-bubble': p.bubble,
+        '--dsw-specific-bubble-highlight': p.bubbleHi,
+        '--dsw-specific-file-upload-track': p.fileTrack,
+        '--dsw-specific-guide-hero': p.guideHero,
+        '--dsw-specific-sidebar-right-flash': p.sideFlash,
+        '--dsw-specific-input-major': p.inputBg,
+        '--dsw-specific-login-input': p.inputBg,
+        '--dsw-specific-selector': p.inputBg,
+        '--dsw-specific-sidebar-fill': p.sidebarBg,
+        '--dsw-specific-sidebar-nav-item-active': p.sidebarActive,
+        '--dsw-specific-sidebar-nav-item-active-accent': p.sidebarAccent,
+        '--dsw-specific-tip': p.tipBg,
+        '--dsw-menu-surface-fill': p.menu,
+        '--dsw-alias-menu-group-header-fill': p.menuGroup,
+        '--dsw-specific-menu': p.menuSpecific,
+        '--dsw-elevation-stroke-color': p.elevationStroke,
+        '--dsw-focus-ring-color': p.focus,
+      }
+    }
+
+    const THEME_OVERRIDES = {
+      spring: seasonTokens({
+        base: '#1b1520', l1: '#241c2b', l2: '#2f2438', l3: '#3d2d48', overlay: '#281e31', doc: '#17111c', mod: '#251b2f', stage: '#130e18', multi: '#382a42',
+        border1: 'rgba(246, 214, 255, 0.08)', border2: 'rgba(246, 214, 255, 0.14)', border3: 'rgba(246, 214, 255, 0.20)', border4: 'rgba(246, 214, 255, 0.28)',
+        text: '#f9f3fc', textStrong: '#fffbff', textBlue: '#fcf2ff', fg: '#180f1e', invert: '#1b1520', secondary: '#cebbd9', tertiary: '#aa95b9', caption: '#9984a8', dim: '#4c3c58',
+        accent: '#f3a9c9', accentHover: '#f8c4dd', accentTert: '#48243e', link: '#f7b6d1', focus: '#f6c3dc', buttonDim: '#4d3d58', elevated: '#352941', ghostActive: '#372842', ghostHover: '#463350', ghostBorder: '#6f5477',
+        card: '#241c2b', cardHover: '#2d2336', code: '#140f19', codeBanner: '#1c1523', segSel: '#3b2d47', segUnsel: '#1c1523', inlineCode: '#302443', placeholder: '#2a1f33', tag: '#32243d', citation: '#30243a',
+        hoverBg: '#2a2133', toastBg: '#372a42', tooltipBg: '#3c2c49', tooltipKey: '#5a4268', scroll1: '#4a3857', scroll2: '#564267', scrollHover1: '#6b517c', scrollHover2: '#7a5f8e',
+        success: '#7ed8b1', success2: '#a4e8c9', successTert: '#173a32', warn: '#f0b775', warn2: '#f8ce93', warnTert: '#463221', warnLabel: '#f6c489', error: '#ff8f9f', error2: '#ffb0bc', idle: '#675575', done: '#f1b8d4',
+        chartSys: '#aea0bb', chartTools: '#b8b2ef', turnBg: '#251c2f', turnHover: '#33253f', appearanceFill: '#3d2a46', bubble: '#3a233e', bubbleHi: '#573050', fileTrack: 'rgba(255, 221, 246, 0.09)', guideHero: '#271d30', sideFlash: '#f9f3fc', inputBg: '#211827', sidebarBg: '#130e19', sidebarActive: '#271d31', sidebarAccent: '#30213c', tipBg: '#2b2137',
+        menu: 'rgba(26, 19, 33, 0.97)', menuGroup: 'rgba(22, 16, 28, 0.98)', menuSpecific: 'rgba(25, 18, 31, 0.98)', elevationStroke: 'rgba(255, 214, 245, 0.13)', deep: '#d9a9e0', deepShimmer: '#f2d3ff', menuIcon: '#ead9f1',
+      }),
+      summer: seasonTokens({
+        base: '#0c1a1d', l1: '#102328', l2: '#163138', l3: '#1f434b', overlay: '#122a30', doc: '#091417', mod: '#10252a', stage: '#071114', multi: '#1b3c43',
+        border1: 'rgba(169, 240, 226, 0.08)', border2: 'rgba(169, 240, 226, 0.14)', border3: 'rgba(169, 240, 226, 0.20)', border4: 'rgba(169, 240, 226, 0.28)',
+        text: '#eefbf7', textStrong: '#fbfffd', textBlue: '#f1fffb', fg: '#08181a', invert: '#0c1a1d', secondary: '#b4d2cc', tertiary: '#8aada7', caption: '#789b96', dim: '#39565a',
+        accent: '#f2c879', accentHover: '#ffda93', accentTert: '#3a3420', link: '#f2cc89', focus: '#f4d494', buttonDim: '#2d4c4d', elevated: '#19373d', ghostActive: '#1a3a3f', ghostHover: '#244a50', ghostBorder: '#3f6c6e',
+        card: '#102328', cardHover: '#173038', code: '#081317', codeBanner: '#0d1e22', segSel: '#224149', segUnsel: '#102328', inlineCode: '#1a363b', placeholder: '#163036', tag: '#1e3c42', citation: '#1c3a3f',
+        hoverBg: '#17333a', toastBg: '#1a3b40', tooltipBg: '#23474b', tooltipKey: '#356167', scroll1: '#2b4e53', scroll2: '#365d62', scrollHover1: '#45767a', scrollHover2: '#53898c',
+        success: '#75dbb5', success2: '#9ee8cd', successTert: '#143c3a', warn: '#f2b36c', warn2: '#f8cd95', warnTert: '#453420', warnLabel: '#f5c88e', error: '#ff9486', error2: '#ffb3a8', idle: '#56767a', done: '#f0d095',
+        chartSys: '#94b1ad', chartTools: '#9ed3ff', turnBg: '#10282d', turnHover: '#19393e', appearanceFill: '#1d3e43', bubble: '#16404a', bubbleHi: '#265762', fileTrack: 'rgba(190, 245, 233, 0.09)', guideHero: '#102a2e', sideFlash: '#eefbf7', inputBg: '#0d2024', sidebarBg: '#071417', sidebarActive: '#12282d', sidebarAccent: '#19343b', tipBg: '#122b30',
+        menu: 'rgba(10, 27, 30, 0.97)', menuGroup: 'rgba(8, 22, 25, 0.98)', menuSpecific: 'rgba(9, 25, 28, 0.98)', elevationStroke: 'rgba(163, 240, 225, 0.13)', deep: '#8fd3c4', deepShimmer: '#d9fff6', menuIcon: '#cce5dd',
+      }),
+      autumn: seasonTokens({
+        base: '#191410', l1: '#221b15', l2: '#2e241b', l3: '#3e3124', overlay: '#281e16', doc: '#130f0b', mod: '#241b14', stage: '#100c08', multi: '#3a2d20',
+        border1: 'rgba(255, 219, 184, 0.08)', border2: 'rgba(255, 219, 184, 0.14)', border3: 'rgba(255, 219, 184, 0.20)', border4: 'rgba(255, 219, 184, 0.28)',
+        text: '#f8f1e8', textStrong: '#fffaf2', textBlue: '#fff7ee', fg: '#1b130d', invert: '#191410', secondary: '#d0bca6', tertiary: '#ae9a85', caption: '#998672', dim: '#514132',
+        accent: '#f2ad68', accentHover: '#f9c58f', accentTert: '#482f1d', link: '#f4bf86', focus: '#f7cd99', buttonDim: '#56402d', elevated: '#3a2d21', ghostActive: '#3b2d21', ghostHover: '#4a3828', ghostBorder: '#73573e',
+        card: '#221b15', cardHover: '#2c2219', code: '#130f0b', codeBanner: '#1b1410', segSel: '#3a2c20', segUnsel: '#1b1510', inlineCode: '#30251b', placeholder: '#281f17', tag: '#32261c', citation: '#30241a',
+        hoverBg: '#2c231b', toastBg: '#3b2b1e', tooltipBg: '#423223', tooltipKey: '#604830', scroll1: '#493a2b', scroll2: '#594635', scrollHover1: '#725840', scrollHover2: '#85684e',
+        success: '#a6c47a', success2: '#c0d89a', successTert: '#2c3821', warn: '#f5c077', warn2: '#fbd49b', warnTert: '#47361f', warnLabel: '#f6c489', error: '#ff9484', error2: '#ffb4a8', idle: '#6a5a49', done: '#f0c58d',
+        chartSys: '#b0a08c', chartTools: '#d3b593', turnBg: '#241c15', turnHover: '#31251a', appearanceFill: '#3b2b1e', bubble: '#3d2a1c', bubbleHi: '#5c402a', fileTrack: 'rgba(255, 226, 191, 0.09)', guideHero: '#281f16', sideFlash: '#f8f1e8', inputBg: '#201811', sidebarBg: '#110d09', sidebarActive: '#221a13', sidebarAccent: '#2c2117', tipBg: '#281f17',
+        menu: 'rgba(24, 18, 13, 0.97)', menuGroup: 'rgba(20, 15, 11, 0.98)', menuSpecific: 'rgba(23, 17, 13, 0.98)', elevationStroke: 'rgba(255, 221, 186, 0.13)', deep: '#e0b082', deepShimmer: '#f6d7b3', menuIcon: '#eadbc7',
+      }),
+    }
+
     const GLOBAL_CSS = `
       body[data-ds-dark-theme] {
         background-color: var(--dsw-alias-bg-base);
         font-feature-settings: "cv11" 1, "ss01" 1;
       }
       body[data-ds-dark-theme] ::selection {
-        background: rgba(126, 198, 255, 0.30);
+        background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 30%, transparent);
         color: var(--dsw-alias-label-primary);
       }
-      .adz-snow {
+      .adz-atmosphere {
         position: fixed;
         inset: 0;
         width: 100vw;
@@ -495,8 +699,8 @@ window.__ModuleLoader__.load({
         padding: 8px 9px 8px;
         border-radius: 12px;
         background:
-          radial-gradient(120% 70% at 12% 0%, rgba(124, 196, 255, 0.12), transparent 62%),
-          linear-gradient(180deg, rgba(160, 213, 255, 0.055), transparent 100%);
+          radial-gradient(120% 70% at 12% 0%, color-mix(in srgb, var(--dsw-alias-state-business-primary) 15%, transparent), transparent 62%),
+          linear-gradient(180deg, color-mix(in srgb, var(--dsw-alias-state-business-primary) 6%, transparent), transparent 100%);
         color: var(--dsw-alias-label-primary);
         font-size: 12px;
         line-height: 1.4;
@@ -756,6 +960,73 @@ window.__ModuleLoader__.load({
       .adz-settings-lede { margin: 0 0 25px; color: var(--dsw-alias-label-secondary); font-size: 13px; }
       .adz-settings-section { margin: 25px 0 9px; color: var(--dsw-alias-label-primary); font-size: 14px; font-weight: 560; letter-spacing: -0.01em; }
       .adz-settings-hint { margin: -3px 0 9px; color: var(--dsw-alias-label-tertiary); font-size: 12.5px; }
+      .adz-theme-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .adz-theme-card {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 58px;
+        padding: 9px 10px;
+        box-sizing: border-box;
+        border: 1px solid var(--dsw-alias-border-l2);
+        border-radius: 12px;
+        background: var(--dsw-alias-bg-layer-1);
+        color: var(--dsw-alias-label-primary);
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition: border-color 120ms ease, background-color 120ms ease;
+      }
+      .adz-theme-card:hover:not(:disabled) {
+        border-color: var(--dsw-alias-border-l3);
+        background: var(--dsw-alias-bg-layer-2);
+      }
+      .adz-theme-card:focus-visible {
+        outline: 2px solid var(--dsw-alias-state-business-primary);
+        outline-offset: 2px;
+      }
+      .adz-theme-card.is-active {
+        border-color: var(--dsw-alias-border-selected);
+        background:
+          linear-gradient(180deg, color-mix(in srgb, var(--dsw-alias-state-business-primary) 12%, transparent), transparent),
+          var(--dsw-alias-bg-layer-1);
+      }
+      .adz-theme-card:disabled { opacity: 0.6; cursor: default; }
+      .adz-theme-swatch {
+        display: grid;
+        grid-template-columns: repeat(2, 12px);
+        grid-template-rows: repeat(2, 12px);
+        gap: 2px;
+        flex: none;
+        padding: 3px;
+        border: 1px solid var(--dsw-alias-border-l2);
+        border-radius: 8px;
+        background: var(--dsw-alias-bg-base);
+      }
+      .adz-theme-swatch span { display: block; width: 12px; height: 12px; border-radius: 3px; }
+      .adz-theme-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+      .adz-theme-name { color: var(--dsw-alias-label-primary); font-size: 12.5px; font-weight: 560; line-height: 1.25; }
+      .adz-theme-note {
+        overflow: hidden;
+        color: var(--dsw-alias-label-tertiary);
+        font-size: 10.5px;
+        line-height: 1.35;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .adz-theme-check {
+        flex: none;
+        width: 12px;
+        color: var(--dsw-alias-state-business-primary);
+        font-size: 12px;
+        line-height: 1;
+        opacity: 0;
+      }
+      .adz-theme-card.is-active .adz-theme-check { opacity: 1; }
       .adz-card {
         overflow: hidden;
         border: 1px solid var(--dsw-alias-border-l2);
@@ -802,6 +1073,7 @@ window.__ModuleLoader__.load({
       .adz-primary-button:disabled { opacity: 0.55; cursor: default; }
       @media (max-width: 620px) {
         .adz-settings { padding: 18px 16px 56px; }
+        .adz-theme-grid { grid-template-columns: 1fr; }
         .adz-card-row, .adz-strategy-row, .adz-access-row { flex-direction: column; align-items: stretch; gap: 10px; }
         .adz-card-select { width: 100%; }
         .adz-access-row .adz-switch-row { align-self: flex-start; }
@@ -864,14 +1136,16 @@ window.__ModuleLoader__.load({
       )
     }
 
-    function Skin() {
+    function Skin({ store }) {
+      const snap = useAdzStore(store)
+      const variant = normalizeTheme(snap.status?.config?.theme)
       return h(React.Fragment, null,
         h('style', { 'data-adz-skin': '1' }, GLOBAL_CSS),
-        h(WinterSnow),
+        h(SeasonAtmosphere, { variant }),
       )
     }
 
-    function WinterSnow() {
+    function SeasonAtmosphere({ variant = 'winter' }) {
       const canvasRef = useRef(null)
       useEffect(() => {
         const canvas = canvasRef.current
@@ -880,7 +1154,9 @@ window.__ModuleLoader__.load({
         if (!ctx) return undefined
         const reduced = typeof window.matchMedia === 'function'
           && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        const tones = ['#eaf7ff', '#cbe8ff', '#b7d9ff', '#dbeaff']
+        const season = themeById(variant)
+        const kind = season.kind
+        const tones = season.palette
         let width = 1
         let height = 1
         let flakes = []
@@ -894,7 +1170,7 @@ window.__ModuleLoader__.load({
           ctx.globalAlpha = flake.alpha
           ctx.fillStyle = flake.color
           ctx.strokeStyle = flake.color
-          if (flake.crystal) {
+          if (flake.shape === 'crystal') {
             ctx.lineWidth = 0.8
             ctx.lineCap = 'round'
             for (let arm = 0; arm < 6; arm++) {
@@ -912,6 +1188,18 @@ window.__ModuleLoader__.load({
                 ctx.stroke()
               }
             }
+          } else if (flake.shape === 'petal' || flake.shape === 'leaf') {
+            ctx.beginPath()
+            ctx.ellipse(0, 0, flake.r * 1.65, flake.r * 0.72, 0, 0, Math.PI * 2)
+            ctx.fill()
+            if (flake.shape === 'leaf') {
+              ctx.globalAlpha = flake.alpha * 0.55
+              ctx.lineWidth = 0.65
+              ctx.beginPath()
+              ctx.moveTo(-flake.r * 1.3, 0)
+              ctx.lineTo(flake.r * 1.3, 0)
+              ctx.stroke()
+            }
           } else {
             ctx.beginPath()
             ctx.ellipse(0, 0, flake.r, flake.r * 0.78, 0, 0, Math.PI * 2)
@@ -925,11 +1213,14 @@ window.__ModuleLoader__.load({
           lastTime = time
           ctx.clearRect(0, 0, width, height)
           for (const flake of flakes) {
-            flake.y += flake.speed * dt
+            flake.y += flake.vy * dt
             flake.x += (flake.drift + Math.sin((time / 1000) * flake.swayRate + flake.phase) * flake.sway) * 0.55 * dt
             flake.rotation += flake.spin * dt
-            if (flake.y > height + 18) {
+            if (flake.vy > 0 && flake.y > height + 18) {
               flake.y = -18
+              flake.x = Math.random() * width
+            } else if (flake.vy < 0 && flake.y < -18) {
+              flake.y = height + 18
               flake.x = Math.random() * width
             }
             if (flake.x < -28) flake.x = width + 28
@@ -950,23 +1241,29 @@ window.__ModuleLoader__.load({
           canvas.width = Math.round(width * dpr)
           canvas.height = Math.round(height * dpr)
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-          const count = Math.max(28, Math.min(84, Math.round((width * height) / 26_000)))
+          const density = kind === 'mote' ? 31_000 : 26_000
+          const cap = kind === 'mote' ? 64 : 84
+          const count = Math.max(24, Math.min(cap, Math.round((width * height) / density)))
           flakes = Array.from({ length: count }, (_, index) => {
-            const crystal = index % 5 === 0
+            const crystal = kind === 'snow' && index % 5 === 0
+            const shape = kind === 'snow' ? (crystal ? 'crystal' : 'dot') : kind === 'petal' ? 'petal' : kind === 'leaf' ? 'leaf' : 'mote'
+            const leaf = shape === 'leaf'
+            const petal = shape === 'petal'
+            const mote = shape === 'mote'
             return {
               x: Math.random() * width,
               y: Math.random() * height,
-              r: crystal ? 2.1 + Math.random() * 1.8 : 0.55 + Math.pow(Math.random(), 2) * 1.9,
-              speed: crystal ? 9 + Math.random() * 16 : 12 + Math.random() * 24,
-              drift: -5 + Math.random() * 14,
-              sway: 5 + Math.random() * 19,
+              r: crystal ? 2.1 + Math.random() * 1.8 : (petal || leaf) ? 1.5 + Math.pow(Math.random(), 1.4) * 2.1 : mote ? 0.55 + Math.pow(Math.random(), 2) * 1.5 : 0.55 + Math.pow(Math.random(), 2) * 1.9,
+              vy: (mote ? 1 : -1) * (crystal ? 9 + Math.random() * 16 : mote ? 4 + Math.random() * 10 : leaf ? 14 + Math.random() * 22 : 12 + Math.random() * 24),
+              drift: leaf ? -12 + Math.random() * 24 : -5 + Math.random() * 14,
+              sway: leaf ? 12 + Math.random() * 24 : petal ? 9 + Math.random() * 22 : 5 + Math.random() * 19,
               swayRate: 0.35 + Math.random() * 0.65,
               phase: Math.random() * Math.PI * 2,
-              spin: (Math.random() * 2 - 1) * 0.3,
+              spin: (Math.random() * 2 - 1) * (leaf || petal ? 0.6 : 0.3),
               rotation: Math.random() * Math.PI * 2,
-              alpha: crystal ? 0.26 + Math.random() * 0.22 : 0.22 + Math.random() * 0.46,
+              alpha: crystal ? 0.26 + Math.random() * 0.22 : (petal || leaf) ? 0.3 + Math.random() * 0.28 : mote ? 0.22 + Math.random() * 0.28 : 0.22 + Math.random() * 0.46,
               color: tones[Math.floor(Math.random() * tones.length)],
-              crystal,
+              shape,
             }
           })
           lastTime = 0
@@ -980,8 +1277,8 @@ window.__ModuleLoader__.load({
           window.cancelAnimationFrame(raf)
           window.removeEventListener('resize', reset)
         }
-      }, [])
-      return h('canvas', { ref: canvasRef, className: 'adz-snow', 'aria-hidden': 'true' })
+      }, [variant])
+      return h('canvas', { ref: canvasRef, className: 'adz-atmosphere', 'data-adz-season': variant, 'aria-hidden': 'true' })
     }
 
     function createStore() {
@@ -1355,6 +1652,32 @@ window.__ModuleLoader__.load({
       )
     }
 
+    function AdzThemePicker({ value, disabled, onChange, t }) {
+      return h('div', { className: 'adz-theme-grid', role: 'group', 'aria-label': t('theme.title') },
+        THEMES.map(theme => {
+          const active = normalizeTheme(value) === theme.id
+          return h('button', {
+            key: theme.id,
+            type: 'button',
+            className: 'adz-theme-card' + (active ? ' is-active' : ''),
+            'aria-pressed': active ? 'true' : 'false',
+            title: `${t(theme.nameKey)} · ${t(theme.noteKey)}`,
+            disabled,
+            onClick: () => { if (!active) onChange(theme.id) },
+          },
+          h('span', { className: 'adz-theme-swatch', 'aria-hidden': 'true' },
+            theme.swatch.map((color, index) => h('span', { key: index, style: { background: color } })),
+          ),
+          h('span', { className: 'adz-theme-copy' },
+            h('span', { className: 'adz-theme-name' }, t(theme.nameKey)),
+            h('span', { className: 'adz-theme-note' }, t(theme.noteKey)),
+          ),
+          h('span', { className: 'adz-theme-check', 'aria-hidden': 'true' }, active ? '✓' : ''),
+          )
+        }),
+      )
+    }
+
     function AdzSettings({ store, t }) {
       const snap = useAdzStore(store)
       const status = snap.status
@@ -1393,6 +1716,9 @@ window.__ModuleLoader__.load({
           h('p', { className: snap.error ? 'adz-pane-error' : 'adz-card-desc' }, snap.error || t('loading')),
           snap.error ? h('button', { type: 'button', className: 'adz-primary-button', style: { marginTop: 10 }, onClick: refresh, disabled: active }, active ? t('bridge.refreshing') : t('bridge.refresh')) : null,
         ) : h(React.Fragment, null,
+          h('h2', { className: 'adz-settings-section', style: { marginTop: 0 } }, t('section.appearance')),
+          h('p', { className: 'adz-settings-hint' }, t('theme.hint')),
+          h(AdzThemePicker, { value: normalizeTheme(cfg.theme), disabled, t, onChange: value => commit({ theme: value }) }),
           h('h2', { className: 'adz-settings-section' }, t('section.orchestration')),
           h('p', { className: 'adz-settings-hint' }, t('section.orchestration.hint')),
           h('div', { className: 'adz-card' },
@@ -1464,36 +1790,57 @@ window.__ModuleLoader__.load({
 
         ctx.effect(() => {
           const previous = ctx.theme.getTheme().preference
-          const dispose = ctx.theme.register({
-            id: 'aditzeb',
+          const restorable = THEME_IDS.includes(previous) || previous === 'aditzeb' ? 'dark' : previous
+          const disposers = THEMES.map((theme, index) => ctx.theme.register({
+            id: THEME_IDS[index],
             colorScheme: 'dark',
-            tokens: THEME_TOKENS,
-          })
-          ctx.theme.setTheme('aditzeb')
+            tokens: theme.id === 'winter'
+              ? THEME_TOKENS
+              : { ...THEME_TOKENS, ...THEME_OVERRIDES[theme.id] },
+          }))
           let active = true
-          // ui-theme adopts the persisted DSH preference whenever a settings
-          // section is pushed. Reassert the in-process Aditzeb skin without
+          let selected = 'winter'
+          const applyTheme = (name) => {
+            const next = normalizeTheme(name)
+            selected = next
+            if (!active) return
+            const id = `aditzeb-${next}`
+            try {
+              if (ctx.theme.getTheme().preference !== id) ctx.theme.setTheme(id)
+            } catch { /* theme service may be tearing down */ }
+          }
+          applyTheme(store.getSnapshot().status?.config?.theme)
+          // ui-theme adopts the persisted host preference whenever a settings
+          // section is pushed. Reassert the selected Aditzeb season without
           // writing that preference, so saving a plugin setting never drops
-          // the user back to the light base palette.
+          // the user back to the host's base palette.
           const off = ctx.on('theme/change', (snapshot) => {
-            if (active && snapshot.preference !== 'aditzeb') {
-              try { ctx.theme.setTheme('aditzeb') } catch { /* theme is tearing down */ }
+            if (!active) return
+            if (snapshot.preference !== `aditzeb-${selected}`) {
+              try { ctx.theme.setTheme(`aditzeb-${selected}`) } catch { /* theme is tearing down */ }
             }
           })
+          const unsubscribe = store.subscribe((snapshot) => {
+            const next = normalizeTheme(snapshot.status?.config?.theme)
+            if (next !== selected) applyTheme(next)
+          })
+          store.mount()
           return () => {
             active = false
+            unsubscribe()
+            store.unmount()
             off()
             try {
-              if (ctx.theme.getTheme().preference === 'aditzeb') {
-                ctx.theme.setTheme(previous === 'aditzeb' ? 'dark' : previous)
-              }
+              const current = ctx.theme.getTheme().preference
+              if (THEME_IDS.includes(current) || current === 'aditzeb') ctx.theme.setTheme(restorable)
             } catch { /* theme service may already be tearing down */ }
-            dispose()
+            for (const dispose of disposers) dispose()
           }
         }, 'aditzeb: theme')
 
         ctx.slots.inject('shell.overlay', () => ctx.slots.register({
           name: 'shell.overlay', id: 'aditzeb.skin',
+          inject: () => ({ store }),
         }, Skin))
 
         ctx.slots.inject('sidebar.brand.mark', () => ctx.slots.register({

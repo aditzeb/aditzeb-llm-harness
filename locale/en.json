@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Aditzeb for LLM Harness",
-    "description": "A winter theme for LLM Harness with drifting snow, animated chat, a local CLI model bridge, orchestration and Swarm.",
+    "description": "Four seasonal themes for LLM Harness with seasonal particles, animated chat, a local CLI model bridge, orchestration and Swarm.",
     "detail": "docs/DETAIL.md"
   }
 }

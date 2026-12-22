@@ -7,3 +7,4 @@
         strategy: orchestrator
         fullAccess: true
         adapterEnabled: true
+        theme: winter
